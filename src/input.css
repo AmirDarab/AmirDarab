@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+/* داخل layer تا کلاس‌های Tailwind (مثل flex) روی اسلایدها کار کنند */
+@import 'swiper/css' layer(components);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------
+   فونت‌ها
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: 'Dana';
+  src: url('../fonts/Dana/woff2/DanaFaNum-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dana';
+  src: url('../fonts/Dana/woff2/DanaFaNum-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Morabba';
+  src: url('../fonts/Morabba/woff2/Morabba-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Morabba';
+  src: url('../fonts/Morabba/woff2/Morabba-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------
+   توکن‌های طراحی
+   ------------------------------------------------------------ */
+@theme {
+  --font-dana: 'Dana', ui-sans-serif, system-ui, sans-serif;
+  --font-morabba: 'Morabba', ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-800: 862px;
+  --breakpoint-900: 992px;
+
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+
+  --color-leaf-500: #14b8a6;
+  --color-leaf-600: #0d9488;
+  --color-leaf-700: #0f766e;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ------------------------------------------------------------
+   پایه
+   ------------------------------------------------------------ */
+@layer base {
+  body {
+    font-family: var(--font-dana);
+    font-weight: 400;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@utility font-morabba-reg {
+  font-family: var(--font-morabba);
+  font-weight: 300;
+}
+
+/* ------------------------------------------------------------
+   کامپوننت‌های JS (توست، دکمه تعداد، بج، مقایسه، ریویل)
+   ------------------------------------------------------------
+   نکته: این قواعد عمداً بیرون از @layer components هستند؛ چون در
+   Tailwind v4 لایه utilities بعد از components می‌آید و در cascade
+   layers لایه بعدی برنده است. اگر داخل components باشند، کلاس‌هایی
+   مثل invisible/opacity-0/translate-y-2 روی آن‌ها را می‌پوشانند و
+   پاپ‌اور سبد خرید دسکتاپ باز نمی‌شود.
+   ------------------------------------------------------------ */
+
+.gc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #fca76a transparent;
+}
+.gc-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.gc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gc-scroll::-webkit-scrollbar-thumb {
+  background: #fca76a;
+  border-radius: 20px;
+}
+.gc-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ea8b42;
+}
+
+.gc-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 80;
+  max-width: min(92vw, 24rem);
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: #fff;
+  background: #18181b;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.25);
+  transform: translate(-50%, 120%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    opacity 0.3s ease;
+}
+.gc-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+.gc-toast[data-type='error'] {
+  background: #dc2626;
+}
+.gc-toast[data-type='info'] {
+  background: #0f766e;
+}
+
+.gc-qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.5rem;
+  border-width: 1px;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+.gc-qty-btn:active {
+  transform: scale(0.88);
+}
+
+.gc-badge-pop {
+  animation: gc-badge-pop 0.4s var(--ease-out-expo);
+}
+@keyframes gc-badge-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.gc-added {
+  animation: gc-added 0.55s var(--ease-out-expo);
+}
+@keyframes gc-added {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.gc-compared {
+  color: var(--color-brand-500);
+  transform: scale(1.12);
+}
+
+.gc-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s var(--ease-out-expo);
+  transition-delay: var(--gc-reveal-delay, 0ms);
+}
+.gc-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* باز/بسته شدن پاپ‌اور سبد خرید دسکتاپ */
+.gc-cart-open #desktopCartPopover {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0; /* در Tailwind v4 کلاس translate-y از ویژگی translate استفاده می‌کند */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .gc-toast,
+  .gc-badge-pop,
+  .gc-added {
+    transition: none;
+    animation: none;
+  }
+}
