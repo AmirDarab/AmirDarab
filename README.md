@@ -25,6 +25,7 @@
 
 | Project | Description | Live Demo |
 |---|---|---|
+| Digikala | Digikala is responsive design | [View](	https://amirdarab.github.io/AmirDarab/digikala-homepage/) |
 | Coffee shop | Golden Coffee is responsive whit Tailwind css. | [View](	https://amirdarab.github.io/AmirDarab/Golden%20coffe/) |
 | Header | Website header design | [View](	https://amirdarab.github.io/AmirDarab/Header/) |
 | Form | Website Login Form | [View](https://amirdarab.github.io/AmirDarab/form/)|
