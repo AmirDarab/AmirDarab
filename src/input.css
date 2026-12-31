@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@source "../Golden coffe/index.html";
+@source "./js";
 /* داخل layer تا کلاس‌های Tailwind (مثل flex) روی اسلایدها کار کنند */
 @import 'swiper/css' layer(components);
 
