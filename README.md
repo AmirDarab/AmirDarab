@@ -27,6 +27,7 @@
 |---|---|---|
 | Digikala | Digikala is responsive design | [View](	https://amirdarab.github.io/AmirDarab/digikala-homepage/) |
 | Coffee shop | Golden Coffee is responsive whit Tailwind css. | [View](	https://amirdarab.github.io/AmirDarab/Golden%20coffe/) |
+| Golden Coffee — WordPress | Golden Coffee built with WordPress and WooCommerce, with a responsive design that works on mobile phones. | [View](https://goldencoffee.infinityfreeapp.com) |
 | Header | Website header design | [View](	https://amirdarab.github.io/AmirDarab/Header/) |
 | Form | Website Login Form | [View](https://amirdarab.github.io/AmirDarab/form/)|
 | Filter | Store Product Filters | [View](https://amirdarab.github.io/AmirDarab/Filter/)|
